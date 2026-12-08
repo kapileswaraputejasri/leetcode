@@ -1,0 +1,35 @@
+class Solution {
+    public int minimumAverageDifference(int[] nums) {
+
+        int n = nums.length;
+        int ans = 0;
+
+        long total = 0;
+        long left = 0;
+        long best = Long.MAX_VALUE;
+
+        for (int x : nums) {
+            total += x;
+        }
+
+        for (int i = 0; i < n; i++) {
+
+            left += nums[i];
+
+            long leftAvg = left / (i + 1);
+
+            long rightAvg = (n - i - 1 == 0)
+                    ? 0
+                    : (total - left) / (n - i - 1);
+
+            long diff = Math.abs(leftAvg - rightAvg);
+
+            if (diff < best) {
+                best = diff;
+                ans = i;
+            }
+        }
+
+        return ans;
+    }
+}
